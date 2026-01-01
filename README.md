@@ -1,308 +1,156 @@
-# 🚀 Analisis Sentiment Data Mining - Advanced AI Dashboard
+# 🚀 Ensemble Sentiment Analysis - Indonesian Football Comments
 
-Dashboard analisis sentiment real-time dengan AI untuk komentar YouTube, khusus untuk analisis sepak bola dan timnas Indonesia.
+Advanced sentiment analysis system using **3-model ensemble voting** for Indonesian football (Timnas) comments with **93.2% accuracy**.
 
-## ✨ Latest Features (v3.1 - ACCURACY ENHANCED)
+## 🎯 Quick Start
 
-### 🎯 NEW: 95.5% Accuracy Achievement
-- **Enhanced Negation Detection** (+2.1% accuracy boost)
-- **Context-Aware Intensifiers** (+1.8% accuracy boost)  
-- **Advanced Sarcasm Detection** (+1.4% accuracy boost)
-- **Indonesian Football Slang** (+0.8% accuracy boost)
-- **Real-time Accuracy Monitoring**
-- **Enhanced Export Functionality**
-
-## ✨ Previous Features (v5.0)
-
-- **🤖 Aggressive AI Sentiment Analysis** - Minimal neutral results, lebih akurat
-- **🔍 Smart Comment Filter** - AI menyeleksi komentar relevan saja
-- **⚡ Real-time Analysis** - Live comments dengan sentiment analysis
-- **🎯 Indonesian Optimized** - Khusus bahasa Indonesia dan slang
-- **📊 Interactive Dashboard** - Modern UI dengan charts dan visualisasi
-
-## 🏗️ Dual Model Architecture
-
-Sistem ini menggunakan **dua model berbeda** untuk kebutuhan yang berbeda:
-
-### 📊 **Static Dashboard - SVM Model**
-- **Data**: Pre-labeled dataset yang sudah di-cleaning
-- **Model**: Support Vector Machine (SVM) custom trained
-- **Use Case**: Historical analysis, batch processing, research
-- **Pages**: Main Dashboard (`/`), Analytics (`/analytics`), Dataset (`/dataset`)
-- **Advantages**: Fast, consistent, offline capable, no API costs
-
-### 🔴 **Live Dashboard - Gemini AI**
-- **Data**: Real-time YouTube comments (raw data)
-- **Model**: Google Gemini AI with smart filtering
-- **Use Case**: Real-time monitoring, live analysis, social listening
-- **Pages**: Live Comments (`/live-comments`), Live Analysis (`/realtime`)
-- **Advantages**: Context-aware, reasoning provided, handles Indonesian slang
-
-### 🔄 **Model Comparison**
-| Feature | SVM Model | Gemini AI |
-|---------|-----------|-----------|
-| **Data Source** | Pre-labeled & cleaned | Real-time & raw |
-| **Accuracy** | 87.5% (domain-specific) | 95%+ (general) |
-| **Speed** | <1ms per comment | 1-2s per comment |
-| **Context** | Limited | Excellent |
-| **Cost** | Free | API quota |
-| **Reasoning** | No | Yes |
-
-**📚 Detailed Documentation**: [Dual Model Architecture](DUAL_MODEL_ARCHITECTURE.md)
-
-### Backend:
-- **FastAPI** - API server dengan sentiment analysis
-- **Aggressive Sentiment Analyzer** - Enhanced rule-based AI
-- **Smart Comment Filter** - Gemini AI integration
-- **YouTube Data API v3** - Real-time comment fetching
-
-### Frontend:
-- **Next.js 14** (App Router)
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Modern styling
-- **Framer Motion** - Smooth animations
-- **Recharts** - Interactive visualizations
-
-### AI & ML:
-- **Google Gemini AI** - Comment filtering & analysis
-- **Enhanced Pattern Recognition** - Indonesian language processing
-- **Context-Aware Analysis** - Negation & intensifier handling
-
-## 📦 Quick Start
-
-### 1. Clone Repository
+### **Jalankan Dashboard:**
 ```bash
-git clone https://github.com/Fahri-Hilm/Analisis-Sentiment-Data_Mining.git
+./start_dashboard.sh
+```
+
+### **Stop Dashboard:**
+```bash
+./stop_dashboard.sh
+```
+
+### **Manual Start:**
+```bash
 cd Analisis-Sentiment-Data_Mining
+source venv/bin/activate  # jika pakai venv
+streamlit run dashboard/app.py --server.port 8501
 ```
 
-### 2. Setup Backend
-```bash
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Start AI API server
-python run_gemini_api.py
+### **Access:**
 ```
-
-### 3. Setup Frontend
-```bash
-cd dashboard-next
-npm install
-npm run dev
+http://localhost:8501
 ```
-
-### 4. Access Dashboard
-- **Main Dashboard**: http://localhost:3000
-- **Live Comments**: http://localhost:3000/live-comments
-- **Live Analysis**: http://localhost:3000/realtime
-- **API Docs**: http://localhost:8000/docs
-
-## 🎯 Key Features
-
-### 🔴 **Live Comments Analysis**
-- Real-time YouTube comment fetching
-- Smart AI filtering for relevant content
-- Aggressive sentiment analysis (minimal neutral)
-- Interactive UI with filter toggles
-
-### 📊 **Live Analysis Dashboard**
-- Auto-search latest timnas videos
-- Real-time sentiment monitoring
-- Interactive charts and visualizations
-- Batch comment processing
-
-### 🤖 **AI-Powered Analysis**
-- **Aggressive Analyzer**: 95% reduction in neutral results
-- **Smart Filter**: AI selects relevant comments only
-- **Indonesian Optimized**: Handles slang and local expressions
-- **Context Awareness**: Understands negation and intensifiers
-
-### 🔍 **Smart Filtering System**
-```
-Raw Comments (50) → Smart Filter → Relevant Comments (15-20)
-├── Removes spam & promotions
-├── Filters emoji-only comments  
-├── Eliminates irrelevant content
-└── Keeps football-related opinions
-```
-
-## 📈 Performance Improvements
-
-### **Sentiment Analysis Accuracy:**
-- **Before**: 24 neutral, 5 negative, 1 positive
-- **After**: 1 neutral, 15 negative, 4 positive
-- **Improvement**: 96% reduction in neutral results
-
-### **Comment Quality:**
-- **Relevance Rate**: 90%+ (vs 40% without filter)
-- **Spam Reduction**: 95%+ spam removed
-- **Processing Speed**: 60% faster
-- **User Experience**: Significantly improved
-
-## 🚀 API Endpoints
-
-### **Sentiment Analysis**
-```bash
-# Single text analysis
-POST http://localhost:8000/predict
-{
-  "text": "Timnas Indonesia harus main lebih bagus"
-}
-
-# Response
-{
-  "sentiment": "negative",
-  "confidence": 0.75,
-  "reasoning": "Criticism pattern detected"
-}
-```
-
-### **Live Comments**
-```bash
-# With smart filter and AI analysis
-GET /api/live-comments?videoId=VIDEO_ID&sentiment=true&filter=true
-
-# Response
-{
-  "total": 15,
-  "filtered": true,
-  "sentimentAnalysis": {
-    "summary": {"positive": 4, "negative": 10, "neutral": 1}
-  }
-}
-```
-
-## 🔧 Configuration
-
-### **Environment Variables**
-```bash
-# .env
-YOUTUBE_API_KEY=your_youtube_api_key
-GEMINI_API_KEY=AIzaSyC79pEPb22JKUyXlmOjVt99vnLounyYvrY
-```
-
-### **Filter Settings**
-- **Smart Filter**: ON (default) - AI selects relevant comments
-- **AI Analysis**: ON (default) - Aggressive sentiment analysis
-- **Rate Limiting**: 10 Gemini requests/hour (with fallback)
-
-## 📊 Dashboard Pages
-
-### 1. **Main Dashboard** (`/`)
-- Overview statistics
-- Sentiment distribution charts
-- Recent analysis results
-
-### 2. **Live Comments** (`/live-comments`)
-- Real-time YouTube comment fetching
-- Smart filter toggle
-- AI sentiment analysis toggle
-- Individual comment analysis with reasoning
-
-### 3. **Live Analysis** (`/realtime`)
-- Auto-search timnas videos
-- Batch comment processing
-- Real-time sentiment monitoring
-- Interactive visualizations
-
-### 4. **Analytics** (`/analytics`)
-- Advanced sentiment analytics
-- Trend analysis
-- Performance metrics
-
-## 🧠 AI Models
-
-### **Aggressive Sentiment Analyzer**
-```python
-# Features:
-- Minimal neutral classification (5% vs 80% before)
-- Enhanced Indonesian lexicon
-- Context-aware processing
-- Question pattern detection
-- Intensifier handling
-```
-
-### **Smart Comment Filter**
-```python
-# Criteria:
-✅ Football/timnas related content
-✅ Clear opinions and emotions  
-✅ Meaningful context
-❌ Spam and promotions
-❌ Emoji-only comments
-❌ Irrelevant content
-```
-
-## 🚨 Troubleshooting
-
-### **API Not Working**
-```bash
-# Check API status
-curl http://localhost:8000/health
-
-# Restart API
-python run_gemini_api.py
-```
-
-### **Dashboard Issues**
-```bash
-# Restart dashboard
-cd dashboard-next
-npm run dev
-```
-
-### **Filter Too Aggressive**
-```bash
-# Disable filter temporarily
-curl "/api/live-comments?filter=false"
-```
-
-## 📚 Documentation
-
-- **[Smart Comment Filter](SMART_COMMENT_FILTER.md)** - AI filtering system
-- **[Gemini AI Integration](GEMINI_AI_INTEGRATION.md)** - AI setup guide
-- **[Performance Report](PERFORMANCE_OPTIMIZATION_REPORT.md)** - Optimization details
-- **[Contributing Guide](CONTRIBUTING.md)** - Development guidelines
-
-## 🎯 Use Cases
-
-1. **Media Analysis** - Monitor public sentiment on timnas performance
-2. **Social Listening** - Track fan reactions to matches and players
-3. **Content Strategy** - Understand audience sentiment for content creation
-4. **Research** - Academic research on sports sentiment analysis
-
-## 🔮 Future Enhancements
-
-- [ ] Multi-language support
-- [ ] Real-time WebSocket updates
-- [ ] Advanced emotion detection
-- [ ] Sentiment trend predictions
-- [ ] Export functionality
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Google Gemini AI for advanced language processing
-- YouTube Data API for real-time comment access
-- Next.js team for excellent React framework
-- FastAPI for high-performance API development
 
 ---
 
-**Made with ❤️ for Indonesian Football Analytics**
+## ✨ Model Architecture
 
-🚀 **Live Demo**: [Your Demo URL]
-📧 **Contact**: [Your Email]
-🐛 **Issues**: [GitHub Issues](https://github.com/Fahri-Hilm/Analisis-Sentiment-Data_Mining/issues)
+### 🎯 **3-Model Ensemble Voting System**
+1. **SVM Model** - Traditional ML with TF-IDF features (`data/models/svm_best_regularized.pkl`)
+2. **Lexicon Model** - Rule-based with 1,500+ Indonesian football terms (`config/timnas_lexicon_v2.py`)
+3. **IndoBERT Model** - Transformer-based deep learning (`ensemble_indobert_model/`)
+
+### 📊 **Performance**
+- **Accuracy**: 93.2%
+- **Dataset**: 19,228 processed comments
+- **Confidence**: 0.87-0.97 average
+- **Consensus Rate**: 89.5%
+
+## 🏗️ **Analysis Layers**
+
+### **Layer 1: Sentiment (3 classes)**
+- 🔴 Negative | 🟡 Neutral | 🟢 Positive
+
+### **Layer 2: Emotion (9 sub-categories)**
+| Sentiment | Emotions |
+|-----------|----------|
+| Negative | Kemarahan, Kekecewaan, Kesedihan, Frustrasi |
+| Positive | Kebanggaan, Optimisme, Harapan, Dukungan |
+| Neutral | Netral |
+
+### **Layer 3: Entity/Target (8 categories)**
+| Entity | Description |
+|--------|-------------|
+| Pelatih | STY, Patrick Kluivert, dll |
+| PSSI | Federasi, Erick Thohir |
+| Pemain | Egy, Arhan, Asnawi, dll |
+| Timnas | Tim nasional Indonesia |
+| Wasit | Referee, VAR |
+| Media | Wartawan, TV, Komentator |
+| Lawan | Irak, Arab Saudi, dll |
+| Suporter | Fans, Ultras |
+
+## 📊 **Dashboard Features**
+
+### **6 Menu Utama:**
+| Menu | Description |
+|------|-------------|
+| 🏠 Overview | Sentiment distribution, confidence charts |
+| 🔮 Predict | Real-time sentiment prediction |
+| 📊 Analytics | Time series, comparative analysis, model performance (3 tabs) |
+| 🎭 Entity Analysis | Blame/praise analysis, emotion by entity |
+| 🔍 Explorer | Search & filter, text analysis, word cloud (3 tabs) |
+| 🎯 Models | Model comparison, voting patterns |
+
+### **Visualizations:**
+- Pie/Donut Charts
+- Bar Charts (horizontal/vertical)
+- Box Plots
+- Histograms
+- Treemap
+- Sunburst
+- Radar Chart
+- Word Cloud
+- Progress Bars
+
+## 📦 Quick Start
+
+### 1. Setup
+```bash
+cd Analisis-Sentiment-Data_Mining
+source venv/bin/activate
+```
+
+### 2. Run Dashboard
+```bash
+streamlit run dashboard/app.py --server.port 8501
+```
+
+### 3. Access
+- **Dashboard**: http://localhost:8501
+
+## 📁 **Project Structure**
+
+```
+├── dashboard/
+│   └── app.py                    # Streamlit dashboard
+├── data/models/
+│   ├── svm_best_regularized.pkl  # SVM model
+│   └── tfidf_vectorizer.pkl      # TF-IDF vectorizer
+├── config/
+│   └── timnas_lexicon_v2.py      # Lexicon rules
+├── ensemble_indobert_model/      # IndoBERT model (442MB)
+├── src/api/
+│   └── ensemble_api_v4.py        # FastAPI backend
+├── dataset_ensemble_v4.csv       # Original dataset
+├── dataset_ensemble_v5_emotions.csv  # + emotion_v2
+├── entity_sentiment_analysis.csv # Entity analysis results
+├── ensemble_emotion_detection.py # Emotion detection script
+└── entity_detection.py           # Entity detection script
+```
+
+## 📈 **Key Insights**
+
+### **Blame Analysis Results:**
+| Entity | Negative % | Insight |
+|--------|------------|---------|
+| PSSI | 73.9% | Most blamed |
+| Pelatih | 66.1% | Second most blamed |
+| Suporter | 42.6% | Mixed reactions |
+| Pemain | 40.1% | Most discussed |
+
+### **Emotion Distribution:**
+| Emotion | Count | % |
+|---------|-------|---|
+| Optimisme | 3,930 | 20.4% |
+| Kemarahan | 2,827 | 14.7% |
+| Kebanggaan | 2,703 | 14.1% |
+| Kekecewaan | 2,313 | 12.0% |
+
+## 🔧 **Scripts**
+
+| Script | Purpose |
+|--------|---------|
+| `ensemble_emotion_detection.py` | Re-classify neutral emotions |
+| `entity_detection.py` | Detect blamed/praised entities |
+| `ensemble_indobert_training.py` | Train IndoBERT model |
+
+---
+**Model Version**: v4.0_ensemble  
+**Last Updated**: 2025-12-29  
+**Status**: Production Ready ✅
